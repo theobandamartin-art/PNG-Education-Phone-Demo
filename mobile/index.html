@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b35"><meta name="description" content="PNG National Education Portal mobile demonstration">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>PNG Education Portal</title>
+<style>
+:root{--green:#123b35;--green2:#1d6658;--gold:#f2bd52;--ink:#172421;--muted:#66756f;--paper:#f4f7f5;--line:#dfe8e3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}.top{background:var(--green);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:13px;background:var(--gold);color:#17352e;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:17px}.brand small{opacity:.8}.wrap{max-width:760px;margin:auto;padding:18px 16px 96px}.panel,.tile,.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 3px 12px #153c3010}.login{margin-top:22px}.eyebrow{color:var(--green2);font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:25px;line-height:1.2;margin:7px 0}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);margin:7px 0 0}.field{display:block;margin:16px 0 0;font-weight:650;font-size:14px}.field input{width:100%;padding:14px;border:1px solid #cbd8d1;border-radius:11px;margin-top:6px;background:#fff;color:var(--ink)}.primary,.secondary,.logout{border:0;border-radius:11px;padding:13px 16px;font-weight:750;cursor:pointer}.primary{background:var(--green2);color:white;width:100%;margin-top:18px}.secondary{background:#eaf2ee;color:var(--green);width:100%;margin-top:10px}.logout{background:#eaf2ee;color:var(--green);padding:9px 12px}.hint{font-size:12px;margin-top:13px}.error{color:#a32b2b;font-size:13px;min-height:19px;margin-top:8px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.welcome{margin:18px 0}.welcome h1{font-size:23px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.stat b{display:block;font-size:24px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{min-height:116px;text-align:left;cursor:pointer;color:var(--ink)}.tile .ico{font-size:24px}.tile b{display:block;margin-top:7px}.tile small{color:var(--muted)}.section{margin-top:20px}.notice{border-left:4px solid var(--gold);background:#fff8e9;border-radius:10px;padding:13px;margin-top:12px;font-size:14px}.hidden{display:none!important}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}.bottom span{font-size:12px;color:var(--muted)}.back{border:0;background:none;color:var(--green2);font-weight:750;padding:0 0 12px;cursor:pointer}.detail-list{padding-left:19px;color:var(--muted)}@media(min-width:600px){.wrap{padding-top:26px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">PNG</div><div><strong>National Education Portal</strong><small>Learning • Schools • Students</small></div></div></header>
+<main class="wrap">
+<section id="login" class="panel login">
+<div class="eyebrow">Welcome</div><h1>Sign in to your portal</h1><p>Access your education workspace from your phone.</p>
+<label class="field">Username<input id="username" autocomplete="username" placeholder="Enter username"></label>
+<label class="field">Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter password"></label>
+<div id="error" class="error" role="alert"></div><button class="primary" id="signin">Sign in</button>
+<button class="secondary" id="install" hidden>Install portal on this phone</button>
+<p class="hint">Demonstration only. Use the sample accounts listed below. Do not enter real student information.</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="headrow welcome"><div><div class="eyebrow" id="roleLabel"></div><h1 id="hello">Welcome</h1><p>PNG National Education Portal</p></div><button class="logout" id="signout">Sign out</button></div>
+<div class="stats" id="stats"></div>
+<div class="section"><h2>Your workspace</h2><div class="tiles" id="tiles"></div></div>
+<div class="section panel"><h2>Important notice</h2><p>This is a demonstration using fictional sample information. National Admin and Education Officer views use aggregated information by default. This prototype is not connected to a national student database.</p></div>
+</section>
+<section id="detail" class="hidden panel">
+<button class="back" id="back">← Back to dashboard</button><div class="eyebrow" id="detailRole"></div><h1 id="detailTitle"></h1><p id="detailText"></p><div id="detailBody"></div>
+</section>
+</main>
+<footer class="bottom"><span>PNG National Education Portal • Mobile demonstration</span></footer>
+<script>
+const accounts={student:"Student",parent:"Parent / Guardian",teacher:"Teacher",school:"School",officer:"Education Officer",national:"National Admin"};
+const content={
+student:[["📚","E-Learning","Lessons and activities"],["📖","E-Library","Books and revision"],["🤖","Bud-E AI","Learning assistant"],["🗓️","My timetable","Classes and subjects"],["📝","My results","Approved results"],["✓","Attendance","Attendance summary"]],
+parent:[["👧","My children","Linked child profiles"],["📊","Progress","Approved report cards"],["✓","Attendance","Attendance summary"],["📣","School notices","Messages and updates"],["💳","Fee statements","School fee information"],["🤖","Bud-E AI","Learning guidance"]],
+teacher:[["👥","My classes","Class lists"],["📝","Gradebook","Assessment drafts"],["✓","Attendance","Record attendance"],["🗓️","Timetable","Teaching schedule"],["📚","Learning resources","Teaching materials"],["📣","Notices","School updates"]],
+school:[["🎓","Student records","Enrolment overview"],["👩‍🏫","Staff","Staff and allocations"],["✓","Attendance","School attendance"],["🗓️","Timetables","Classes and schedules"],["📝","Academic approvals","Review workflow"],["💳","Finance","Fees and finance"]],
+officer:[["📊","Regional overview","Aggregated school reporting"],["🏫","Schools","Authorised school summaries"],["📈","Attendance trends","Aggregated attendance"],["📚","Learning","Programme overview"]],
+national:[["🌏","National overview","Aggregated national statistics"],["🏫","School accounts","Platform school administration"],["🔐","Security","Roles and platform security"],["⚙️","Configuration","Portal settings"],["📈","System health","Service status"],["📚","E-Learning setup","National learning resources"]]
+};
+const statsByRole={student:[["Grade","10"],["Attendance","94%"],["Subjects","8"],["Tasks","3"]],parent:[["Children","2"],["Attendance","96%"],["Notices","2"],["Reports","1"]],teacher:[["Classes","4"],["Students","128"],["Drafts","6"],["Today","3 lessons"]],school:[["Students","842"],["Teachers","46"],["Classes","28"],["Attendance","93%"]],officer:[["Schools","24"],["Region","Central"],["Attendance","92%"],["Reports","8"]],national:[["Schools","—"],["Platform","Online demo"],["Security","Demo"],["Reports","Aggregated"]]};
+let current="";
+const $=id=>document.getElementById(id);
+function show(id){["login","dashboard","detail"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function login(){const u=$("username").value.trim().toLowerCase(),p=$("password").value;if(accounts[u]&&p==="Demo123!"){current=u;$("error").textContent="";render();show("dashboard")}else{$("error").textContent="Demo sign-in not recognised. Check the username and password."}}
+function render(){$("roleLabel").textContent=accounts[current];$("hello").textContent="Welcome, "+accounts[current];$("stats").innerHTML=statsByRole[current].map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join("");$("tiles").innerHTML=content[current].map((x,i)=>'<button class="tile" data-i="'+i+'"><span class="ico">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");document.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>openDetail(Number(b.dataset.i))))}
+function openDetail(i){const x=content[current][i];$("detailRole").textContent=accounts[current];$("detailTitle").textContent=x[1];$("detailText").textContent=x[2];$("detailBody").innerHTML='<div class="notice">This area is included as a navigation preview. The full feature and live data connection will be developed in later stages.</div><ul class="detail-list"><li>Designed for the '+accounts[current]+' role.</li><li>Access is limited according to the portal role.</li><li>Sample content only — no real student records.</li></ul>';show("detail")}
+$("signin").addEventListener("click",login);$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});$("username").addEventListener("keydown",e=>{if(e.key==="Enter")$("password").focus()});$("signout").addEventListener("click",()=>{current="";$("password").value="";show("login")});$("back").addEventListener("click",()=>show("dashboard"));
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install").hidden=false});$("install").addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("install").hidden=true}else alert("Use your browser menu and choose 'Add to Home Screen' or 'Install app'.")});
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+</script>
+</body></html>
